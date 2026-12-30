@@ -1,0 +1,14 @@
+# Local development only. Do not use these credentials in production.
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: akela-root-local
+      MARIADB_USER: akela
+      MARIADB_PASSWORD: akela-local-pass
+      MARIADB_DATABASE: akela_erp_dev
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: ["dbdata:/var/lib/mysql"]
+volumes:
+  dbdata:
